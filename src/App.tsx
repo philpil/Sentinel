@@ -25,7 +25,7 @@ const components = [
  {id:"ARC-004",name:"Audit store",kind:"Database",description:"Immutable record of controlled changes.",req:"REQ-002"}
 ];
 function stored<T>(key:string,fallback:T):T { try { const v=localStorage.getItem(key); return v ? JSON.parse(v) as T : fallback; } catch { return fallback; } }
-function csvEscape(value:string) { return '"' + value.replaceAll('"','""') + '"'; }
+function csvEscape(value:string) { return '"' + value.replace(/"/g,'""') + '"'; }
 function parseCsv(line:string) {
  const out:string[]=[]; let cell=""; let quoted=false;
  for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&quoted&&line[i+1]==='"'){cell+='"';i++;}else if(c==='"'){quoted=!quoted;}else if(c===","&&!quoted){out.push(cell);cell="";}else{cell+=c;}}
